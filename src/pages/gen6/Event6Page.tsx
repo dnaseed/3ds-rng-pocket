@@ -1,6 +1,7 @@
+import { EncounterRow } from '../../components/results/EncounterRow';
 import { Upload } from 'lucide-react';
 import { useState } from 'react';
-import { FrameIvValues, FrameShinyBadge } from '../../components/results/FrameValues';
+import { FrameShinyBadge } from '../../components/results/FrameValues';
 import { getPersonalEntry6 } from '../../data/personalTable6';
 import { createDefaultRngFilter } from '../../engine/core/filters';
 import { parseWc6, type EventRow6, type WonderCard6 } from '../../engine/gen6/event6';
@@ -99,37 +100,11 @@ export function Event6Page({ profile, session, updateSession }: Page6Props) {
       updateSession={updateSession}
       showTarget
       filters={{ mode: 'event', value: filter, change: setFilter }}
-      brief={(r) => (
-        <>
-          <span className="font-semibold text-zinc-100">{i18n.getSpeciesName(r.species)}</span>
-          {r.forme > 0 && (
-            <span className="text-xs text-zinc-400">
-              {t('event.forme')} {r.forme}
-            </span>
-          )}
-          <span className="text-xs text-zinc-200">{i18n.getNatureName(r.nature)}</span>
-          {r.shiny && <FrameShinyBadge />}
-        </>
-      )}
-      briefRight={(r) => (
-        <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-zinc-300">
-          <span>Ab {r.ability === 3 ? 'HA' : r.ability > 0 ? String(r.ability) : '-'}</span>
-          <span
-            className={`font-bold ${
-              r.gender === 1 ? 'text-sky-400' : r.gender === 2 ? 'text-pink-400' : 'text-zinc-400'
-            }`}
-          >
-            {['-', '♂', '♀'][r.gender] ?? '-'}
-          </span>
-        </span>
-      )}
-      briefSub={(r) => (
-        <div className="flex items-center justify-between gap-2">
-          <FrameIvValues ivs={r.ivs} />
-          <span className="shrink-0 text-[11px] font-medium text-zinc-400">
-            {t('search.hpShort')} {i18n.getHpTypeName(r.hiddenPower)}
-          </span>
-        </div>
+      layout="event6"
+      renderRow={(r, select) => (
+        <EncounterRow gen6 frame={r.frame} onSelect={select} result={{ ...r, squareShiny: false }}
+          status={i18n.getSpeciesName(r.species)}
+          statusDetail={r.forme > 0 && <small>{t('event.forme')} {r.forme}</small>} />
       )}
       detail={(r) => (
         <>
@@ -162,8 +137,8 @@ export function Event6Page({ profile, session, updateSession }: Page6Props) {
         </>
       )}
     >
-      <label className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 text-xs font-semibold text-zinc-100 hover:border-zinc-500 focus-within:outline-2 focus-within:outline-amber-400">
-        <Upload className="size-4 text-amber-400" aria-hidden="true" />
+      <label className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 text-xs font-semibold text-zinc-100 hover:border-zinc-500 focus-within:outline-2 focus-within:outline-[var(--accent)]">
+        <Upload className="size-4 text-[var(--accent)]" aria-hidden="true" />
         {it ? 'Importa .wc6 / .wc6full' : 'Import .wc6 / .wc6full'}
         <input
           className="sr-only"
@@ -232,7 +207,11 @@ export function Event6Page({ profile, session, updateSession }: Page6Props) {
         }}
         limit={8}
       />
-      <Check6 label={t('gen6.playerId')} value={card.yourId} change={(yourId) => change({ yourId })} />
+      <div className="flex flex-wrap gap-2">
+        <Check6 label={t('gen6.playerId')} value={card.yourId} change={(yourId) => change({ yourId })} />
+        <Check6 label={t('gen6.otInfo')} value={card.otherInfo} change={(otherInfo) => change({ otherInfo })} />
+        <Check6 label={it ? 'Uovo' : 'Egg'} value={card.isEgg} change={(isEgg) => change({ isEgg })} />
+      </div>
       {!card.yourId && (
         <Pair6>
           {(['tid', 'sid'] as const).map((k) => (
@@ -246,8 +225,6 @@ export function Event6Page({ profile, session, updateSession }: Page6Props) {
           ))}
         </Pair6>
       )}
-      <Check6 label={t('gen6.otInfo')} value={card.otherInfo} change={(otherInfo) => change({ otherInfo })} />
-      <Check6 label={it ? 'Uovo' : 'Egg'} value={card.isEgg} change={(isEgg) => change({ isEgg })} />
       <Select6
         label={t('search.nature')}
         value={card.natureLocked ? card.nature : -1}
@@ -276,7 +253,7 @@ export function Event6Page({ profile, session, updateSession }: Page6Props) {
         {card.ivs.map((iv, i) => (
           <Select6
             key={i}
-            label={['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'][i]!}
+            label={(it ? ['PS', 'Atk', 'Def', 'SpA', 'SpD', 'Vel'] : ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'])[i]!}
             value={iv}
             options={[[-1, '—'], ...Array.from({ length: 32 }, (_, v) => [v, String(v)] as const)]}
             change={(v) => {

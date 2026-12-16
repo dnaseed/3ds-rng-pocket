@@ -163,7 +163,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
 
   return (
     <ScannerModalShell
-      icon={<ScanText className="w-4 h-4 text-amber-400" aria-hidden="true" />}
+      icon={<ScanText className="w-4 h-4 text-[var(--accent-text)]" aria-hidden="true" />}
       title={it ? 'Scansiona overlay' : 'Scan overlay'}
       subtitle={activeProfile.name}
       closeLabel={it ? 'Chiudi' : 'Close'}
@@ -173,9 +173,9 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
         {[true, false].map((camera) => (
           <label
             key={String(camera)}
-            className={`min-h-11 flex-1 rounded-xl px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer focus-within:ring-2 focus-within:ring-amber-400/60 active:scale-95 transition ${
+            className={`min-h-11 flex-1 rounded-md px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer focus-within:ring-2 focus-within:ring-[var(--accent)] active:scale-95 transition ${
               camera
-                ? 'bg-amber-400 text-zinc-950 font-bold'
+                ? 'bg-[var(--accent)] text-zinc-950 font-bold'
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-100 font-semibold'
             } ${captureDisabled ? 'opacity-40 pointer-events-none' : ''}`}
             onClick={() => {
@@ -213,7 +213,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
       {(messages[status] || status === 'loading' || status === 'reading') && (
         <div
           role="status"
-          className={`rounded-xl border px-3 py-2 text-xs space-y-1.5 ${
+          className={`rounded-md border px-3 py-2 text-xs space-y-1.5 ${
             status === 'unavailable' || status === 'failed'
               ? 'border-rose-500/40 bg-rose-500/10 text-rose-200'
               : status === 'empty'
@@ -223,14 +223,14 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
         >
           <div className="flex items-center gap-2">
             {(status === 'loading' || status === 'reading') && (
-              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-amber-400" aria-hidden="true" />
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-[var(--accent)]" aria-hidden="true" />
             )}
             <span>{messages[status] ?? ''}</span>
           </div>
 
           {status === 'loading' && (
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800" aria-hidden="true">
-              <div className="h-full w-1/2 rounded-full bg-amber-400/70 animate-pulse" />
+              <div className="h-full w-1/2 rounded-full bg-[var(--accent)] opacity-70 animate-pulse" />
             </div>
           )}
 
@@ -243,7 +243,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
               className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800"
             >
               <div
-                className="h-full rounded-full bg-amber-400 transition-[width] duration-150"
+                className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-150"
                 style={{ width: `${clampedProgress}%` }}
               />
             </div>
@@ -254,7 +254,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
       {!sameProfile && (
         <p
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-200"
+          className="rounded-md border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-200"
         >
           {it ? 'Profilo cambiato. Riapri lo scanner.' : 'Profile changed. Reopen the scanner.'}
         </p>
@@ -279,30 +279,30 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
         return (
           <div
             key={key}
-            className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3"
+            className="space-y-2 border-t border-[var(--border-subtle)] py-3"
           >
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs font-semibold text-zinc-300">{label}</span>
 
               {key === 'seed' &&
                 (pairVerified ? (
-                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/40">
+                  <span className="rounded-sm bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/40">
                     {it ? 'Verificato SFMT ✓' : 'SFMT Verified ✓'}
                   </span>
                 ) : hasSeedAndFrame && verifyLevel === 'probable' ? (
-                  <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-500/40">
+                  <span className="rounded-sm bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-500/40">
                     {it
                       ? `Probabile SFMT (${matchedNibbles}/16)`
                       : `SFMT Probable (${matchedNibbles}/16)`}
                   </span>
                 ) : (
-                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/40">
+                  <span className="rounded-sm bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/40">
                     {it ? 'Non verificato (controlla il ritaglio)' : 'Unverified (check crop)'}
                   </span>
                 ))}
 
               {eggKey && eggUncertain.length > 0 && (
-                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/40">
+                <span className="rounded-sm bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/40">
                   {it
                     ? `Controlla #${eggUncertain.map((n) => n + 1).join(', #')}`
                     : `Check #${eggUncertain.map((n) => n + 1).join(', #')}`}
@@ -324,7 +324,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
             <label className="block">
               <span className="sr-only">{label}</span>
               <input
-                className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 font-mono text-base tracking-widest tabular-nums text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+                className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 font-mono text-base tracking-widest tabular-nums text-[var(--accent-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] focus:border-[var(--accent)]"
                 maxLength={isHex ? 8 : 10}
                 value={val}
                 onChange={(e) => {
@@ -394,7 +394,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
                   setStartFrame(Number(fields.frame));
                 })
               }
-              className={`min-h-11 w-full rounded-xl px-3 text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition ${
+              className={`min-h-11 w-full rounded-md px-3 text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition ${
                 pairVerified
                   ? 'bg-emerald-500 font-bold text-zinc-950'
                   : 'border border-amber-500/60 bg-amber-500/15 font-semibold text-amber-200'
@@ -416,7 +416,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
                   type="button"
                   disabled={!sameProfile || !seedValid}
                   onClick={() => apply(() => setInitialSeedHex(fields.seed!))}
-                  className={`min-h-11 w-full rounded-xl px-3 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition ${
+                  className={`min-h-11 w-full rounded-md px-3 text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition ${
                     hasSeedAndFrame
                       ? 'border border-zinc-700 bg-zinc-900 text-zinc-200'
                       : 'border border-amber-500/60 bg-amber-500/15 text-amber-200'
@@ -434,7 +434,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
                   type="button"
                   disabled={!sameProfile || !frameValid}
                   onClick={() => apply(() => setStartFrame(Number(fields.frame)))}
-                  className="min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 text-xs font-semibold text-zinc-200 flex items-center justify-center disabled:opacity-40 active:scale-95 transition"
+                  className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 text-xs font-semibold text-zinc-200 flex items-center justify-center disabled:opacity-40 active:scale-95 transition"
                 >
                   {it ? 'Applica Frame' : 'Apply Frame'}
                 </button>
@@ -453,7 +453,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
                 type="button"
                 disabled={!sameProfile || !egg}
                 onClick={() => apply(() => updateActiveEggSeed(egg!))}
-                className={`min-h-11 w-full rounded-xl px-3 text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition ${
+                className={`min-h-11 w-full rounded-md px-3 text-sm flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition ${
                   hasEggUncertain
                     ? 'border border-amber-500/60 bg-amber-500/15 font-semibold text-amber-200'
                     : 'bg-sky-400 font-bold text-zinc-950'
@@ -477,7 +477,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
             {it ? 'Foto originale' : 'Original photo'}
           </summary>
           <img
-            className="mt-2 max-h-[35vh] max-w-full rounded-xl border border-zinc-800 object-contain"
+            className="mt-2 max-h-[35vh] max-w-full rounded-md border border-zinc-800 object-contain"
             src={photo}
             alt="Overlay"
           />
@@ -489,7 +489,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
           <summary className="cursor-pointer text-xs text-zinc-400 py-1">
             {it ? 'Testo OCR' : 'OCR text'}
           </summary>
-          <pre className="mt-1 whitespace-pre-wrap rounded-xl border border-zinc-800 bg-zinc-900/60 p-2 text-xs text-zinc-400">
+          <pre className="mt-1 whitespace-pre-wrap rounded-md border border-zinc-800 bg-zinc-900/60 p-2 text-xs text-zinc-400">
             {raw}
           </pre>
         </details>

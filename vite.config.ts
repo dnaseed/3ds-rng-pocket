@@ -25,7 +25,7 @@ export default defineConfig({
           },
         ],
         globPatterns: [
-          '**/*.{js,css,html,ico,png,svg,webp,jpg,json}',
+          '**/*.{js,css,html,ico,png,svg,webp,jpg,json,woff2}',
           'licenses/*.txt',
         ],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
@@ -36,8 +36,8 @@ export default defineConfig({
         short_name: '3DS RNG',
         description:
           'RNG tools for Pokémon X/Y, OR/AS, S/M and US/UM. Find frames offline or use the online Gen 7 clock seed lookup.',
-        theme_color: '#09090b',
-        background_color: '#09090b',
+        theme_color: '#0b0b0d',
+        background_color: '#0b0b0d',
         display: 'standalone',
         orientation: 'any',
         scope: './',

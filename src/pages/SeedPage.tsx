@@ -200,11 +200,11 @@ export function SeedPage() {
 
   const seedInputsNode = (
     <div className="seed-inputs space-y-3">
-      <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3 space-y-2.5">
+      <div className="tool-section space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <label
             htmlFor={seedInputId}
-            className="text-xs font-semibold text-zinc-300 truncate"
+            className="text-base font-bold truncate"
           >
             {i18n.t('seed.manualHex')}
           </label>
@@ -212,7 +212,7 @@ export function SeedPage() {
             type="button"
             onClick={() => setScan(true)}
             aria-label={it ? 'Scansiona overlay' : 'Scan overlay'}
-            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs font-semibold text-amber-200 hover:border-amber-400/60 active:scale-95 transition"
+            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-amber-500/10 border border-amber-500/35 text-xs font-semibold text-amber-200 hover:border-amber-400/60 active:scale-95 transition"
           >
             <ScanText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden min-[400px]:inline">
@@ -231,13 +231,13 @@ export function SeedPage() {
 
         {mode === 'qr' && (
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.startFrame')}
               value={qrMin}
               min={0}
               onChange={setQrMin}
             />
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.endFrame')}
               value={qrMax}
               min={0}
@@ -247,7 +247,7 @@ export function SeedPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
+      <div className="section-tabs">
         {(
           [
             { id: 'save', label: i18n.t('seed.modeSave') },
@@ -267,7 +267,7 @@ export function SeedPage() {
               setQrSearched(false);
             }}
             aria-pressed={mode === tab.id}
-            className="choice-button min-h-10 rounded-xl text-xs font-semibold transition px-2"
+            className="choice-button min-h-10 rounded-lg text-xs font-semibold transition px-2"
           >
             {tab.label}
           </button>
@@ -275,20 +275,21 @@ export function SeedPage() {
       </div>
 
       {!isOnline && mode !== 'qr' && (
-        <div className="flex items-start gap-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
+        <div className="flex items-start gap-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
           <WifiOff className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
           <p>{i18n.t('seed.apiOfflineWarn')}</p>
         </div>
       )}
 
-      <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3 space-y-2.5">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div className="tool-section space-y-2.5">
+        <div className="clock-options">
           {mode === 'save' ? (
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
+                aria-pressed={isEndReading}
                 onClick={() => setIsEndReading(true)}
-                className={`min-h-11 px-3 rounded-xl text-xs font-medium border transition ${
+                className={`min-h-11 px-1 rounded-md text-xs font-medium border transition ${
                   isEndReading
                     ? 'bg-amber-500/15 border-amber-500/50 text-amber-200'
                     : 'bg-zinc-900 border-zinc-800 text-zinc-400'
@@ -298,8 +299,9 @@ export function SeedPage() {
               </button>
               <button
                 type="button"
+                aria-pressed={!isEndReading}
                 onClick={() => setIsEndReading(false)}
-                className={`min-h-11 px-3 rounded-xl text-xs font-medium border transition ${
+                className={`min-h-11 px-1 rounded-md text-xs font-medium border transition ${
                   !isEndReading
                     ? 'bg-amber-500/15 border-amber-500/50 text-amber-200'
                     : 'bg-zinc-900 border-zinc-800 text-zinc-400'
@@ -321,7 +323,7 @@ export function SeedPage() {
                 type="button"
                 onClick={() => setClockStyle(style)}
                 aria-pressed={clockStyle === style}
-                className="choice-button min-h-11 px-2.5 rounded-xl text-xs font-medium active:scale-95 transition"
+                className="choice-chip min-h-11 px-1 rounded-md text-xs font-medium active:scale-95 transition"
               >
                 {i18n.t(style === 'svg' ? 'seed.useSvg' : 'seed.useSprite')}
               </button>
@@ -342,7 +344,7 @@ export function SeedPage() {
         <button
           type="button"
           onClick={() => setClockCam(true)}
-          className="min-h-11 w-full rounded-xl bg-amber-500/10 border border-amber-500/35 px-3 text-xs font-semibold text-amber-200 hover:border-amber-400/60 flex items-center justify-center gap-2 active:scale-95 transition"
+          className="min-h-11 w-full rounded-lg bg-amber-500/10 border border-amber-500/35 px-3 text-xs font-semibold text-amber-200 hover:border-amber-400/60 flex items-center justify-center gap-2 active:scale-95 transition"
         >
           <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{it ? 'Usa fotocamera' : 'Use camera'}</span>
@@ -367,7 +369,7 @@ export function SeedPage() {
   const seedMatchesNode = (
     <div className="seed-matches">
       {mode !== 'qr' ? (
-        <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2 lg:flex lg:flex-col lg:min-h-0">
+        <div className="tool-section space-y-2 lg:flex lg:flex-col lg:min-h-0">
           {sequence.length < requiredCount ? (
             <p className="text-xs text-zinc-400 text-center py-1">
               {i18n.t('seed.needMoreClocks', { n: requiredCount })}
@@ -389,7 +391,7 @@ export function SeedPage() {
               {apiResults.map((res, idx) => (
                 <div
                   key={`${res.seed}-${idx}`}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-zinc-950 border border-emerald-500/40 p-2.5"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-emerald-500/40 p-2.5"
                 >
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -405,7 +407,7 @@ export function SeedPage() {
                   <button
                     type="button"
                     onClick={() => applyApiSeed(res)}
-                    className="min-h-10 px-3.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
+                    className="min-h-10 px-3.5 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
                   >
                     {i18n.t('seed.applySeed')}
                   </button>
@@ -415,7 +417,7 @@ export function SeedPage() {
           )}
         </div>
       ) : (
-        <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2 lg:flex lg:flex-col lg:min-h-0">
+        <div className="tool-section space-y-2 lg:flex lg:flex-col lg:min-h-0">
           {sequence.length < 2 ? (
             <p className="text-xs text-zinc-400 text-center py-1">
               {i18n.t('seed.qrNeedMore')}
@@ -432,7 +434,7 @@ export function SeedPage() {
               {qrResults.slice(0, 20).map((m, idx) => (
                 <div
                   key={`${m.lastClockFrame}-${idx}`}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-zinc-950 border border-emerald-500/40 p-2.5"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-emerald-500/40 p-2.5"
                 >
                   <p className="text-xs text-zinc-200 tabular-nums">
                     {i18n.t('seed.qrResult', {
@@ -443,7 +445,7 @@ export function SeedPage() {
                   <button
                     type="button"
                     onClick={() => applyQrMatch(m)}
-                    className="shrink-0 min-h-9 px-3 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
+                    className="shrink-0 min-h-9 px-3 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
                   >
                     {i18n.t('app.apply')}
                   </button>
@@ -458,7 +460,7 @@ export function SeedPage() {
 
   const timeCalcNode = (
     <div
-      className="seed-timecalc rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5 scroll-mt-16"
+      className="seed-timecalc tool-section space-y-2.5 scroll-mt-16"
     >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-200">
@@ -474,7 +476,7 @@ export function SeedPage() {
               setTcFidget(false);
               setTcRaining(false);
             }}
-            className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+            className="min-h-11 px-2 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
             title={i18n.t('search.resetRng')}
           >
             <Settings2 className="w-3.5 h-3.5" />
@@ -483,13 +485,13 @@ export function SeedPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <NumberStepper
+          <NumberStepper controls={false}
             label={i18n.t('search.startingFrame')}
             value={startFrame}
             min={0}
             onChange={setStartFrame}
           />
-          <NumberStepper
+          <NumberStepper controls={false}
             label={i18n.t('search.targetFrame')}
             value={targetFrame}
             min={0}
@@ -506,7 +508,7 @@ export function SeedPage() {
             onChange={setTcNpc}
           />
           <div className="flex items-center gap-1.5">
-            <label className="flex-1 flex items-center justify-center gap-1.5 h-11 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+            <label className="flex-1 flex items-center justify-center gap-1.5 h-11 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
               <input
                 type="checkbox"
                 checked={tcFidget}
@@ -515,7 +517,7 @@ export function SeedPage() {
               />
               <span>Fidget</span>
             </label>
-            <label className="flex-1 flex items-center justify-center gap-1.5 h-11 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+            <label className="flex-1 flex items-center justify-center gap-1.5 h-11 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
               <input
                 type="checkbox"
                 checked={tcRaining}
@@ -527,7 +529,7 @@ export function SeedPage() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-zinc-950 border border-sky-500/30 px-3 py-2 font-mono text-xs font-semibold text-sky-200 text-center tabular-nums">
+        <div className="rounded-lg bg-[var(--bg-surface)] px-3 py-3 font-mono text-sm font-semibold text-[var(--accent)] text-center tabular-nums">
           {i18n.t('seed.timeCalcResult', { time: timeCalcStr })}
         </div>
     </div>
@@ -539,10 +541,10 @@ export function SeedPage() {
         <>
           <div className="tool-pane seed-left-pane">
             {seedInputsNode}
-            {seedClocksNode}
+            {seedMatchesNode}
           </div>
           <div className="tool-pane seed-right-pane">
-            {seedMatchesNode}
+            {seedClocksNode}
             {timeCalcNode}
           </div>
         </>

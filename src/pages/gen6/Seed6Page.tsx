@@ -31,7 +31,7 @@ export function Seed6Page({ session, updateSession, onStationary, onOpenScan }: 
             type="button"
             onClick={onOpenScan}
             aria-label={it ? 'Scansiona overlay' : 'Scan overlay'}
-            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs font-semibold text-amber-200 hover:border-amber-400/60 active:scale-95 transition"
+            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)] active:scale-95 transition"
           >
             <ScanText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden min-[400px]:inline">
@@ -63,12 +63,12 @@ export function Seed6Page({ session, updateSession, onStationary, onOpenScan }: 
       </form>
     </section>
     <section className={cardClass}>
-      <h2 className="flex items-center gap-2 text-sm font-semibold"><Timer size={16} className="text-amber-400" aria-hidden="true" />{i18n.t('gen6.frameTime')}</h2>
+      <h2 className="flex items-center gap-2 text-sm font-semibold"><Timer size={16} className="text-[var(--accent)]" aria-hidden="true" />{i18n.t('gen6.frameTime')}</h2>
       <div className="grid grid-cols-2 gap-2">
-        <NumberStepper label={i18n.t('search.startingFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
-        <NumberStepper label={i18n.t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
+        <NumberStepper controls={false} label={i18n.t('search.startingFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
+        <NumberStepper controls={false} label={i18n.t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
       </div>
-      <p aria-live="polite" className="font-mono text-lg text-amber-300">{seconds} s</p>
+      <p aria-live="polite" className="font-mono text-lg text-[var(--accent)]">{seconds} s</p>
       <p className="text-xs text-zinc-400">{i18n.t('gen6.frameTimeHelp')}</p>
     </section>
   </div>;

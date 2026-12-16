@@ -12,7 +12,8 @@ import { buttonClass, cardClass, NumberField } from './fields';
 import { Results6, type Results6Data } from './Results6';
 import { Pair6, Select6 } from './ToolFields6';
 
-const stats = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
+const statsEn = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
+const statsIt = ['PS', 'Atk', 'Def', 'SpA', 'SpD', 'Vel'];
 const capture = (min: number, max: number): Capture6 => ({
   min,
   max,
@@ -34,6 +35,7 @@ function CaptureFields({
   error: (s: string) => void;
 }) {
   const { i18n, lang } = useApp();
+  const statLabels = lang === 'it' ? statsIt : statsEn;
 
   return (
     <>
@@ -50,7 +52,7 @@ function CaptureFields({
         />
       </Pair6>
       <div className="grid grid-cols-2 gap-2">
-        {stats.map((s, i) => (
+        {statLabels.map((s, i) => (
           <div key={s}>
             <NumberField
               label={s + (exact ? '' : ' min')}
@@ -75,7 +77,7 @@ function CaptureFields({
         ))}
       </div>
       <IvCalculator
-        statNames={stats}
+        statNames={statLabels}
         maxIvSpread={exact ? 0 : 2}
         personalData={{ speciesCount: 721, getEntry: getPersonalEntry6 }}
         onApply={(ranges, n) => {
@@ -172,7 +174,7 @@ export function Finder6Page({ seed, apply }: { seed: string; apply: (seed: strin
     : 0;
 
   return (
-    <SearchWorkspace
+    <SearchWorkspace title="MT Seed Finder"
       collapsible={!!result}
       actions={
         <SearchActionBar
@@ -189,7 +191,7 @@ export function Finder6Page({ seed, apply }: { seed: string; apply: (seed: strin
           result={result}
           error={error}
           renderRow={(r) => (
-            <div className={cardClass}>
+            <div className="tool-result space-y-2">
               <strong className="font-mono">{toHex32(r.seed)}</strong>
               <dl className="grid grid-cols-2 gap-x-2 text-sm">
                 <dt>{i18n.t('gen6.captureOne')}</dt>

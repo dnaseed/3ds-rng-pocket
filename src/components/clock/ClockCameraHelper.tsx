@@ -772,7 +772,7 @@ export default function ClockCameraHelper({
 
   return (
     <ScannerModalShell
-      icon={<Camera className="w-4 h-4 text-amber-400" aria-hidden="true" />}
+      icon={<Camera className="w-4 h-4 text-[var(--accent-text)]" aria-hidden="true" />}
       title={it ? 'Camera lancette' : 'Clock camera'}
       subtitle={subtitle}
       closeLabel={it ? 'Chiudi' : 'Close'}
@@ -782,7 +782,7 @@ export default function ClockCameraHelper({
         {confirmClose && draftRaw.length > 0 && (
           <div
             role="alert"
-            className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 space-y-2 text-xs text-amber-100"
+            className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2.5 space-y-2 text-xs text-amber-100"
           >
             <p className="font-medium">
               {totalCount < requiredCount
@@ -798,7 +798,7 @@ export default function ClockCameraHelper({
                 <button
                   type="button"
                   onClick={handleSavePartial}
-                  className="min-h-11 flex-1 px-3 rounded-xl bg-amber-400 text-zinc-950 font-bold active:scale-95 transition"
+                  className="min-h-11 flex-1 px-3 rounded-md bg-[var(--accent)] text-zinc-950 font-bold active:scale-95 transition"
                 >
                   {it ? 'Salva nella sequenza' : 'Save to sequence'}
                 </button>
@@ -807,7 +807,7 @@ export default function ClockCameraHelper({
                   type="button"
                   disabled={!canConfirm}
                   onClick={handleConfirm}
-                  className="min-h-11 flex-1 px-3 rounded-xl bg-sky-400 text-zinc-950 font-bold disabled:opacity-40 active:scale-95 transition"
+                  className="min-h-11 flex-1 px-3 rounded-md bg-sky-400 text-zinc-950 font-bold disabled:opacity-40 active:scale-95 transition"
                 >
                   {mode === 'qr'
                     ? it
@@ -821,7 +821,7 @@ export default function ClockCameraHelper({
               <button
                 type="button"
                 onClick={close}
-                className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-zinc-200 font-medium active:scale-95 transition"
+                className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-zinc-200 font-medium active:scale-95 transition"
               >
                 {it ? 'Scarta e chiudi' : 'Discard & close'}
               </button>
@@ -830,18 +830,18 @@ export default function ClockCameraHelper({
         )}
 
         {!sameProfile && (
-          <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-xs text-rose-200">
+          <p role="alert" className="rounded-md border border-rose-500/40 bg-rose-500/10 p-2 text-xs text-rose-200">
             {it ? 'Profilo cambiato. Riapri la fotocamera.' : 'Profile changed. Reopen the camera.'}
           </p>
         )}
 
         {cameraError && (
-          <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
+          <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
             {cameraError}
           </p>
         )}
 
-        <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-2xl border border-zinc-800 bg-black">
+        <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-lg border border-zinc-800 bg-black">
           <video
             ref={videoRef}
             playsInline
@@ -895,7 +895,7 @@ export default function ClockCameraHelper({
               <button
                 type="button"
                 onClick={() => void startCamera()}
-                className="min-h-11 px-4 rounded-xl bg-amber-400 text-zinc-950 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition"
+                className="min-h-11 px-4 rounded-md bg-[var(--accent)] text-zinc-950 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition"
               >
                 <Play className="w-4 h-4" />
                 <span>{it ? 'Riattiva camera' : 'Resume camera'}</span>
@@ -912,7 +912,7 @@ export default function ClockCameraHelper({
                   : 'Take or pick a clock photo to align the 17 ticks.'}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <label className="min-h-11 px-4 rounded-xl bg-amber-400 text-zinc-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
+                <label className="min-h-11 px-4 rounded-md bg-[var(--accent)] text-zinc-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
                   <ImagePlus className="w-4 h-4" />
                   <span>{it ? 'Apri foto' : 'Open photo'}</span>
                   <input
@@ -930,7 +930,7 @@ export default function ClockCameraHelper({
                 <button
                   type="button"
                   onClick={() => void startCamera()}
-                  className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-medium text-zinc-200 active:scale-95 transition"
+                  className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-900 text-xs font-medium text-zinc-200 active:scale-95 transition"
                 >
                   {it ? 'Riprova live' : 'Retry live'}
                 </button>
@@ -940,7 +940,7 @@ export default function ClockCameraHelper({
         </div>
 
         {phase === 'frozen' && (
-          <div className="space-y-2.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-2.5">
+          <div className="space-y-2.5 border border-transparent border-t-[var(--border-subtle)] p-2.5">
             {frozenFrames.length > 1 && (
               <div className="flex items-center gap-2">
                 <button
@@ -948,7 +948,7 @@ export default function ClockCameraHelper({
                   disabled={scrubIndex <= 0}
                   onClick={() => setScrubIndex((i) => Math.max(0, i - 1))}
                   aria-label={it ? 'Fotogramma precedente' : 'Previous frame'}
-                  className="h-11 w-11 shrink-0 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center disabled:opacity-40 active:scale-95"
+                  className="h-11 w-11 shrink-0 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center disabled:opacity-40 active:scale-95"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -967,7 +967,7 @@ export default function ClockCameraHelper({
                   disabled={scrubIndex >= frozenFrames.length - 1}
                   onClick={() => setScrubIndex((i) => Math.min(frozenFrames.length - 1, i + 1))}
                   aria-label={it ? 'Fotogramma successivo' : 'Next frame'}
-                  className="h-11 w-11 shrink-0 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center disabled:opacity-40 active:scale-95"
+                  className="h-11 w-11 shrink-0 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center disabled:opacity-40 active:scale-95"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -983,7 +983,7 @@ export default function ClockCameraHelper({
                 type="button"
                 aria-pressed={centerMode}
                 onClick={() => setCenterMode((prev) => !prev)}
-                className={`min-h-11 flex-1 px-3 rounded-xl border text-xs font-medium flex items-center justify-center gap-1.5 active:scale-95 transition ${
+                className={`min-h-11 flex-1 px-3 rounded-md border text-xs font-medium flex items-center justify-center gap-1.5 active:scale-95 transition ${
                   centerMode
                     ? 'bg-sky-400/20 border-sky-400 text-sky-200'
                     : 'border-zinc-700 bg-zinc-950 text-zinc-200'
@@ -1005,7 +1005,7 @@ export default function ClockCameraHelper({
                 disabled={reticleOffset.x === 0 && reticleOffset.y === 0}
                 onClick={() => setReticleOffset({ x: 0, y: 0 })}
                 title={it ? 'Riporta mirino al centro' : 'Reset reticle center'}
-                className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 flex items-center gap-1 disabled:opacity-40 active:scale-95"
+                className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 flex items-center gap-1 disabled:opacity-40 active:scale-95"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>0,0</span>
@@ -1024,7 +1024,7 @@ export default function ClockCameraHelper({
                     type="button"
                     onClick={() => nudgeReticle(-2, 0)}
                     aria-label={it ? 'Sposta mirino a sinistra' : 'Nudge reticle left'}
-                    className="min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                    className="min-h-11 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -1032,7 +1032,7 @@ export default function ClockCameraHelper({
                     type="button"
                     onClick={() => nudgeReticle(0, -2)}
                     aria-label={it ? 'Sposta mirino in alto' : 'Nudge reticle up'}
-                    className="min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                    className="min-h-11 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
                   >
                     <ArrowUp className="w-4 h-4" />
                   </button>
@@ -1040,7 +1040,7 @@ export default function ClockCameraHelper({
                     type="button"
                     onClick={() => nudgeReticle(0, 2)}
                     aria-label={it ? 'Sposta mirino in basso' : 'Nudge reticle down'}
-                    className="min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                    className="min-h-11 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
@@ -1048,7 +1048,7 @@ export default function ClockCameraHelper({
                     type="button"
                     onClick={() => nudgeReticle(2, 0)}
                     aria-label={it ? 'Sposta mirino a destra' : 'Nudge reticle right'}
-                    className="min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                    className="min-h-11 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -1066,7 +1066,7 @@ export default function ClockCameraHelper({
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label={it ? 'Tacca precedente' : 'Previous tick'}
-                className="h-12 w-12 shrink-0 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                className="h-12 w-12 shrink-0 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -1074,7 +1074,7 @@ export default function ClockCameraHelper({
               <button
                 type="button"
                 onClick={handleAddReading}
-                className="min-h-12 flex-1 rounded-xl bg-amber-400 text-zinc-950 text-sm font-bold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                className="min-h-12 flex-1 rounded-md bg-[var(--accent)] text-zinc-950 text-sm font-bold flex items-center justify-center gap-1.5 active:scale-95 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>
@@ -1088,7 +1088,7 @@ export default function ClockCameraHelper({
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label={it ? 'Tacca successiva' : 'Next tick'}
-                className="h-12 w-12 shrink-0 rounded-xl border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
+                className="h-12 w-12 shrink-0 rounded-md border border-zinc-700 bg-zinc-950 flex items-center justify-center text-zinc-200 active:scale-95"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -1097,7 +1097,7 @@ export default function ClockCameraHelper({
             <button
               type="button"
               onClick={resumeLiveOrFallback}
-              className="w-full min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 active:scale-95"
+              className="w-full min-h-11 rounded-md border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 active:scale-95"
             >
               <Play className="w-3.5 h-3.5" />
               <span>
@@ -1117,14 +1117,14 @@ export default function ClockCameraHelper({
           <button
             type="button"
             onClick={handleFreeze}
-            className="min-h-14 w-full rounded-2xl bg-amber-400 text-zinc-950 text-base font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition"
+            className="min-h-14 w-full rounded-lg bg-[var(--accent)] text-zinc-950 text-base font-bold flex items-center justify-center gap-2 active:scale-95 transition"
           >
             <Pause className="w-5 h-5" />
             <span>Freeze</span>
           </button>
         )}
 
-        <div className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-2.5 text-xs">
+        <div className="space-y-2 border border-transparent border-t-[var(--border-subtle)] p-2.5 text-xs">
           <div className="flex items-center gap-2">
             <span className="w-16 shrink-0 text-zinc-400 font-medium">
               Zoom {zoom.toFixed(1)}×
@@ -1160,7 +1160,7 @@ export default function ClockCameraHelper({
                 <button
                   type="button"
                   onClick={() => void handleRefocus()}
-                  className="min-h-11 flex-1 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 active:scale-95"
+                  className="min-h-11 flex-1 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 active:scale-95"
                 >
                   <Crosshair className={`w-3.5 h-3.5 ${refocusing ? 'animate-pulse text-amber-400' : ''}`} />
                   <span>{it ? 'Fuoco AF' : 'Refocus AF'}</span>
@@ -1170,7 +1170,7 @@ export default function ClockCameraHelper({
                 <button
                   type="button"
                   onClick={handleCycleLens}
-                  className="min-h-11 flex-1 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 active:scale-95"
+                  className="min-h-11 flex-1 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 active:scale-95"
                 >
                   <SwitchCamera className="w-3.5 h-3.5" />
                   <span>
@@ -1202,7 +1202,7 @@ export default function ClockCameraHelper({
               onClick={() => setTiltDeg(0)}
               disabled={tiltDeg === 0}
               title={it ? 'Azzera inclinazione' : 'Reset tilt'}
-              className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 disabled:opacity-40 flex items-center gap-1"
+              className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs text-zinc-300 disabled:opacity-40 flex items-center gap-1"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>0°</span>
@@ -1216,7 +1216,7 @@ export default function ClockCameraHelper({
                 : 'Tap frozen dial or use −1 / +1.'}
             </span>
             {!(phase === 'frozen' && hasStream) && (
-              <label className="min-h-11 px-3 shrink-0 rounded-xl border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer active:scale-95">
+              <label className="min-h-11 px-3 shrink-0 rounded-md border border-zinc-700 bg-zinc-950 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer active:scale-95">
                 <ImagePlus className="w-3.5 h-3.5" />
                 <span>{it ? 'Apri foto' : 'Open photo'}</span>
                 <input
@@ -1235,7 +1235,7 @@ export default function ClockCameraHelper({
           </div>
         </div>
 
-        <div className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-2.5">
+        <div className="space-y-2 border border-transparent border-t-[var(--border-subtle)] p-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-semibold text-zinc-300">
@@ -1269,7 +1269,7 @@ export default function ClockCameraHelper({
                     return next;
                   });
                 }}
-                className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-zinc-200 flex items-center gap-1 disabled:opacity-40"
+                className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs text-zinc-200 flex items-center gap-1 disabled:opacity-40"
               >
                 <Delete className="w-3.5 h-3.5" />
                 <span>{it ? 'Annulla' : 'Undo'}</span>
@@ -1281,7 +1281,7 @@ export default function ClockCameraHelper({
                   setConfirmClose(false);
                   setDraftRaw([]);
                 }}
-                className="min-h-11 px-3 rounded-xl border border-zinc-700 bg-zinc-950 text-xs text-rose-300 flex items-center gap-1 disabled:opacity-40"
+                className="min-h-11 px-3 rounded-md border border-zinc-700 bg-zinc-950 text-xs text-rose-300 flex items-center gap-1 disabled:opacity-40"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{it ? 'Svuota' : 'Clear'}</span>
@@ -1306,7 +1306,7 @@ export default function ClockCameraHelper({
         </div>
 
         {mode !== 'qr' && !isOnline && (
-          <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
+          <div className="flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
             <WifiOff className="w-4 h-4 shrink-0 text-amber-400" />
             <span>
               {it
@@ -1317,7 +1317,7 @@ export default function ClockCameraHelper({
         )}
 
         {mode === 'qr' && !hasValidSeed && (
-          <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
+          <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
             {it
               ? 'Inserisci prima un Initial Seed hex valido nella pagina Seed per cercare i frame QR.'
               : 'Enter a valid hex Initial Seed on the Seed page first to search QR frames.'}
@@ -1328,7 +1328,7 @@ export default function ClockCameraHelper({
           <button
             type="button"
             onClick={handleSavePartial}
-            className="min-h-12 w-full rounded-xl bg-amber-500/15 border border-amber-400/60 text-amber-200 text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition"
+            className="min-h-12 w-full rounded-md bg-amber-500/15 border border-amber-400/60 text-amber-200 text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
@@ -1342,7 +1342,7 @@ export default function ClockCameraHelper({
             type="button"
             disabled={!canConfirm}
             onClick={handleConfirm}
-            className="min-h-12 w-full rounded-xl bg-sky-400 text-zinc-950 text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition"
+            className="min-h-12 w-full rounded-md bg-sky-400 text-zinc-950 text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-40 active:scale-95 transition"
           >
             {mode === 'qr' ? (
               <Search className="w-4 h-4 shrink-0" aria-hidden="true" />

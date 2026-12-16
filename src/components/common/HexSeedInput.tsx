@@ -114,7 +114,7 @@ export function HexSeedInput({
           placeholder="00000000"
           className={`flex-1 min-w-0 min-h-11 rounded-xl bg-zinc-900 border px-3.5 font-mono text-base tracking-widest tabular-nums focus:outline-none focus:ring-2 ${
             valid
-              ? 'border-zinc-700 text-amber-300 focus:ring-amber-500/40 focus:border-amber-500'
+              ? 'border-zinc-700 text-[var(--accent-text)] focus:ring-[var(--accent-soft)] focus:border-[var(--accent)]'
               : 'border-rose-500/70 text-rose-300 focus:ring-rose-500/40'
           }`}
         />

@@ -93,18 +93,18 @@ export default function Gen6Shell() {
   const applyTinyId = (idState: TinyState) => updateSession({ idState });
   const applyEggKey = (eggKey: [number, number]) => updateSession({ eggKey });
 
-  return <div className="app-shell min-h-dvh bg-zinc-950 text-zinc-100 flex flex-col">
-    <GenerationHeader mt activeProfile={{ ...profile, ...computeTsvTrv(profile.tid, profile.sid) }}
+  return <div data-gen="gen6" className="app-shell min-h-dvh bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col">
+    <GenerationHeader mt active={tab} select={selectSection}
+      activeProfile={{ ...profile, ...computeTsvTrv(profile.tid, profile.sid) }}
       profiles={profiles} selectProfile={id => setStore(current => ({ ...current, activeProfileId: id }))}
       initialSeedHex={session.initialSeedHex} setInitialSeedHex={initialSeedHex => updateSession({ initialSeedHex })}
       targetFrame={session.targetFrame} setTargetFrame={targetFrame => updateSession({ targetFrame })}
       openProfiles={() => selectSection('profiles')} openSeed={() => { selectSection6('seed', 'mt'); }} />
-    <SectionNavigation active={tab} select={selectSection} />
     {(profileSaveFailed || sessionSaveFailed) &&
       <p role="alert" className="px-3 py-1 text-xs text-rose-300">{i18n.t('gen6.storageError')}</p>}
     <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3">
-      {secondary && <SectionNavigation active={tab} select={selectSection} secondary />}
-      {tab === 'seed' && <div className="gen6-seed-view"><div className="grid grid-cols-3 gap-1 rounded-2xl border border-zinc-800 bg-zinc-900 p-1 mb-2">{(['mt','timeline','finder'] as const).map(mode => <button key={mode} className="choice-button min-h-10 rounded-xl px-1 text-xs font-semibold" aria-pressed={mode === seedMode} onClick={() => selectSection6('seed', mode)}>{mode === 'mt' ? 'Seed MT' : mode === 'finder' ? 'MT Seed Finder' : 'TinyMT Timeline'}</button>)}</div>
+      {secondary && <div className="mb-3 lg:hidden"><SectionNavigation active={tab} select={selectSection} secondary /></div>}
+      {tab === 'seed' && <div className="gen6-seed-view"><div className="section-tabs mb-2">{(['mt','timeline','finder'] as const).map(mode => <button key={mode} className="choice-button min-h-10 rounded-xl px-1 text-xs font-semibold" aria-pressed={mode === seedMode} onClick={() => selectSection6('seed', mode)}>{mode === 'mt' ? 'Seed MT' : mode === 'finder' ? 'MT Seed Finder' : 'TinyMT Timeline'}</button>)}</div>
         {seedMode === 'mt' ? <Seed6Page session={session} updateSession={updateSession} onStationary={() => selectSection6('stationary')} onOpenScan={() => setScan6(true)} /> : seedMode === 'finder' ? <Finder6Page seed={session.initialSeedHex} apply={initialSeedHex=>{updateSession({initialSeedHex});selectSection6('seed', 'mt');}}/> : <Timeline6Page key={profileScope} game={profile.gameVersion} saved={session.timeline} onSave={timeline=>updateSession({timeline})} onOpenScan={() => setScan6(true)}/>}</div>}
       {tab === 'egg' && <Egg6Page key={profileScope} profile={profile} session={session} updateSession={updateSession} onOpenScan={() => setScan6(true)}/>}
       {tab === 'event' && <Event6Page key={profileScope} profile={profile} session={session} updateSession={updateSession}/>}

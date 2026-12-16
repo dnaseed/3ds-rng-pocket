@@ -47,11 +47,11 @@ export function ScannerModalShell({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="mx-auto max-w-md space-y-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-3.5 text-zinc-100 focus:outline-none"
+        className="mx-auto max-w-md space-y-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-zinc-100 focus:outline-none"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="h-9 w-9 shrink-0 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center">
+            <span className="shrink-0 flex items-center justify-center">
               {icon}
             </span>
             <div className="min-w-0">
@@ -68,9 +68,9 @@ export function ScannerModalShell({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="h-11 w-11 -mr-1 -my-1 shrink-0 inline-flex items-center justify-center rounded-xl text-zinc-300 active:scale-95 transition"
+            className="h-11 w-11 -mr-1 -my-1 shrink-0 inline-flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] text-zinc-300 active:scale-95 transition"
           >
-            <span className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center">
+            <span className="h-9 w-9 flex items-center justify-center">
               <X className="w-4 h-4" />
             </span>
           </button>

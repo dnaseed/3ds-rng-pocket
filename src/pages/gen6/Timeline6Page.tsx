@@ -155,7 +155,7 @@ export function Timeline6Page({
 
   return (
     <>
-      <SearchWorkspace
+      <SearchWorkspace title="TinyMT Timeline"
         collapsible={!!result}
         actions={
           <SearchActionBar
@@ -173,7 +173,7 @@ export function Timeline6Page({
             renderRow={(r) => (
               <button className={rowButtonClass} onClick={() => setRow(r)}>
                 <span className="flex flex-wrap items-center gap-2">
-                  <b className="font-mono text-amber-300">
+                  <b className="font-mono text-[var(--accent)]">
                     #{r.index} · {r.frame <= r.end ? `${r.frame}–${r.end}` : '—'}
                   </b>
                   {r.frame > r.end && <span className="sr-only">{t('gen6.unreachable')}</span>}
@@ -201,7 +201,7 @@ export function Timeline6Page({
                 type="button"
                 onClick={onOpenScan}
                 aria-label={it ? 'Scansiona overlay' : 'Scan overlay'}
-                className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs font-semibold text-amber-200 hover:border-amber-400/60 active:scale-95 transition"
+                className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)] active:scale-95 transition"
               >
                 <ScanText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden min-[400px]:inline">
@@ -373,8 +373,14 @@ export function Timeline6Page({
         {row && result && (
           <>
             <dl className="grid grid-cols-2 gap-2">
-              <FrameField label={t('gen6.tinyState')}>
-                <span className="break-all">{formatEggSeedStr(row.state)}</span>
+              <FrameField label={t('gen6.tinyState')} className="col-span-2">
+                <span className="flex flex-wrap gap-x-1">
+                  {formatEggSeedStr(row.state).split(',').map((word, idx, arr) => (
+                    <span key={idx} className="whitespace-nowrap">
+                      {word}{idx < arr.length - 1 ? ',' : ''}
+                    </span>
+                  ))}
+                </span>
               </FrameField>
               <FrameField label="Rand">{toHex32(row.rand)}</FrameField>
               <FrameField label={result.query.split ? t('gen6.hitIndex') : 'R(100)'}>
@@ -419,7 +425,7 @@ export function Timeline6Page({
                   {it ? 'Musica' : 'Music'} {row.radar.music}
                 </p>
                 <pre
-                  className="w-fit rounded-xl border border-zinc-700 bg-zinc-950 p-3 font-mono"
+                  className="w-fit rounded-lg border border-zinc-700 bg-zinc-950 p-3 font-mono"
                   aria-label={t('gen6.radarMap')}
                 >
                   {patchMap}

@@ -1,6 +1,7 @@
+import { EncounterRow } from '../../components/results/EncounterRow';
 import { ScanText } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { FrameIvValues, FrameShinyBadge } from '../../components/results/FrameValues';
+import { FrameShinyBadge } from '../../components/results/FrameValues';
 import { createDefaultRngFilter } from '../../engine/core/filters';
 import { getHiddenPowerValue, getPRV, getPSV } from '../../engine/core/pokemonMath';
 import { eggFromKey6, type Egg6Options, type EggKey6, type EggRow6 } from '../../engine/gen6/egg6';
@@ -85,8 +86,10 @@ export function Egg6Page({
   const show = (
     r: ReturnType<typeof eggFromKey6>,
     extra: Parameters<typeof PokemonDetailCard6>[0]['extra'] = [],
+    compact = false,
   ) => (
     <PokemonDetailCard6
+      compact={compact}
       nature={r.nature}
       everstoneLabel={
         r.everstone === null
@@ -103,15 +106,21 @@ export function Egg6Page({
       psv={r.pid === null ? undefined : getPSV(r.pid)}
       prv={r.pid === null ? undefined : getPRV(r.pid)}
       extra={[
-        { label: 'Key0 / Key1', value: `${toHex32(r.key[0])} / ${toHex32(r.key[1])}`, wide: true },
+        {
+          label: 'Key0 / Key1',
+          value: (
+            <span className="inline-flex flex-wrap gap-x-1">
+              <span className="whitespace-nowrap">{toHex32(r.key[0])}</span>
+              <span>/</span>
+              <span className="whitespace-nowrap">{toHex32(r.key[1])}</span>
+            </span>
+          ),
+          wide: true,
+        },
         ...extra,
       ]}
     />
   );
-
-  const abLabel = (ab: number) => (ab === 3 ? 'HA' : ab > 0 ? String(ab) : '-');
-  const genderColor = (g: number) =>
-    g === 1 ? 'text-sky-400' : g === 2 ? 'text-pink-400' : 'text-zinc-400';
 
   return (
     <FrameSearch6<EggRow6>
@@ -123,25 +132,11 @@ export function Egg6Page({
       filters={{ mode: 'egg6', value: filter, change: setFilter }}
       worker={worker}
       run={() => worker.searchEgg6({ ...range6(session), ...q, delay, filter })}
-      brief={(r) => (
-        <>
-          <span className="text-xs font-semibold text-zinc-100">{nature(r)}</span>
-          {r.shiny && <FrameShinyBadge square={r.square} />}
-        </>
-      )}
-      briefRight={(r) => (
-        <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-zinc-300">
-          <span>Ab {abLabel(r.ability)}</span>
-          <span className={`font-bold ${genderColor(r.gender)}`}>{['-', '♂', '♀'][r.gender] ?? '-'}</span>
-        </span>
-      )}
-      briefSub={(r) => (
-        <div className="flex items-center justify-between gap-2">
-          <FrameIvValues ivs={r.ivs} inherited={r.parents} />
-          <span className="shrink-0 text-[11px] font-medium text-zinc-400">
-            {i18n.t('search.hpShort')} {i18n.getHpTypeName(getHiddenPowerValue(r.ivs))}
-          </span>
-        </div>
+      layout="egg6"
+      renderRow={(r, select) => (
+        <EncounterRow gen6 frame={r.frame} onSelect={select} natureText={nature(r)} inherited={r.parents}
+          status={<><span className="lg:sr-only">PSV </span>{r.pid === null ? '-' : String(getPSV(r.pid)).padStart(4, '0')}</>}
+          result={{ ...r, squareShiny: r.square, hiddenPower: getHiddenPowerValue(r.ivs) }} />
       )}
       detail={(r) => (
         <>
@@ -157,7 +152,7 @@ export function Egg6Page({
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
-              className="min-h-10 rounded-xl bg-amber-500 px-3 text-xs font-bold text-zinc-950 active:scale-95 transition"
+              className="min-h-10 rounded-xl ui-btn-primary px-3 text-xs font-bold active:scale-95 transition"
               onClick={() => {
                 setKey(r.key.map(toHex32));
                 updateSession({ eggKey: r.key });
@@ -177,7 +172,7 @@ export function Egg6Page({
             type="button"
             onClick={onOpenScan}
             aria-label={it ? 'Scansiona overlay' : 'Scan overlay'}
-            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs font-semibold text-amber-200 hover:border-amber-400/60 active:scale-95 transition"
+            className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)] active:scale-95 transition"
           >
             <ScanText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden min-[400px]:inline">
@@ -215,19 +210,21 @@ export function Egg6Page({
             </h2>
             {current.shiny && <FrameShinyBadge square={current.square} />}
           </div>
-          {show(current)}
+          {show(current, [], true)}
         </section>
       )}
 
-      <Check6 label="Masuda" value={q.masuda} change={(masuda) => update({ masuda })} />
-      <Check6
-        label={it ? 'Accetta uovo' : 'Accept egg'}
-        value={q.accept}
-        change={(accept) => {
-          update({ accept });
-          setDelay(accept ? 16 : 0);
-        }}
-      />
+      <div className="flex flex-wrap gap-x-4">
+        <Check6 label="Masuda" value={q.masuda} change={(masuda) => update({ masuda })} />
+        <Check6
+          label={it ? 'Accetta uovo' : 'Accept egg'}
+          value={q.accept}
+          change={(accept) => {
+            update({ accept });
+            setDelay(accept ? 16 : 0);
+          }}
+        />
+      </div>
       <NumberField label={i18n.t('gen6.delay')} max={4000} value={delay} onChange={setDelay} />
 
       <details>
@@ -245,7 +242,7 @@ export function Egg6Page({
               {q[parent].map((iv, i) => (
                 <NumberField
                   key={i}
-                  label={['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'][i]!}
+                  label={(it ? ['PS', 'Atk', 'Def', 'SpA', 'SpD', 'Vel'] : ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'])[i]!}
                   value={iv}
                   max={31}
                   onChange={(v) =>
