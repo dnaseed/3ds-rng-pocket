@@ -286,7 +286,6 @@ export function StationaryPage() {
               </div>
             )}
 
-            {/* Results List */}
             <VirtualFrameList
               rows={rows}
               truncated={truncated}
@@ -315,7 +314,6 @@ export function StationaryPage() {
           />
         }
       >
-      {/* Target Picker Card */}
       <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
@@ -356,7 +354,6 @@ export function StationaryPage() {
           </div>
         </div>
 
-        {/* Status Badges */}
         <div className="flex items-center flex-wrap gap-1.5">
           <span className="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 font-mono text-[11px] text-zinc-300">
             Lv.{activeTemplate.level || 50}
@@ -380,7 +377,6 @@ export function StationaryPage() {
           )}
         </div>
 
-        {/* Synchronize Lead */}
         <div className="space-y-1">
           <label className="block text-xs font-medium text-zinc-400">
             {i18n.t('stationary.syncNature')}
@@ -499,7 +495,6 @@ export function StationaryPage() {
         )}
       </div>
 
-      {/* Search Mode & Parameters Card */}
       <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
@@ -833,7 +828,6 @@ export function StationaryPage() {
       </div>
       </SearchWorkspace>
 
-      {/* Filter Sheet */}
       <FilterBottomSheet
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
@@ -846,7 +840,6 @@ export function StationaryPage() {
         npcCount={npcCount}
       />
 
-      {/* Detail Sheet */}
       <FrameDetailModal
         row={selectedRow}
         onClose={() => setSelectedRow(null)}

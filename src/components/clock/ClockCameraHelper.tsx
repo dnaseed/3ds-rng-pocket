@@ -605,8 +605,8 @@ export default function ClockCameraHelper({
     if (frames.length === 0) {
       setCameraError(
         it
-          ? 'Fotogramma non ancora pronto — riprova tra un istante.'
-          : 'Frame not ready yet — try again in a moment.',
+          ? 'Fotogramma non ancora pronto, riprova tra un istante.'
+          : 'Frame not ready yet, try again in a moment.',
       );
       if (video) void video.play().catch(() => {});
       startSampling();
@@ -831,7 +831,7 @@ export default function ClockCameraHelper({
 
         {!sameProfile && (
           <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-2 text-xs text-rose-200">
-            {it ? 'Profilo cambiato. Riapri lo helper.' : 'Profile changed. Reopen the helper.'}
+            {it ? 'Profilo cambiato. Riapri la fotocamera.' : 'Profile changed. Reopen the camera.'}
           </p>
         )}
 
@@ -841,7 +841,6 @@ export default function ClockCameraHelper({
           </p>
         )}
 
-        {/* Square Viewfinder / Frozen Frame + 17-tick Reticle */}
         <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-2xl border border-zinc-800 bg-black">
           <video
             ref={videoRef}
@@ -940,7 +939,6 @@ export default function ClockCameraHelper({
           )}
         </div>
 
-        {/* Micro-scrub & Manual 17-tick fine selection when frozen */}
         {phase === 'frozen' && (
           <div className="space-y-2.5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-2.5">
             {frozenFrames.length > 1 && (
@@ -1115,7 +1113,6 @@ export default function ClockCameraHelper({
           </div>
         )}
 
-        {/* Primary bottom thumb button: Freeze when live */}
         {phase === 'live' && (
           <button
             type="button"
@@ -1127,7 +1124,6 @@ export default function ClockCameraHelper({
           </button>
         )}
 
-        {/* Persistent Zoom & Tilt controls + Secondary Photo Fallback */}
         <div className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-2.5 text-xs">
           <div className="flex items-center gap-2">
             <span className="w-16 shrink-0 text-zinc-400 font-medium">
@@ -1239,7 +1235,6 @@ export default function ClockCameraHelper({
           </div>
         </div>
 
-        {/* Independent local draft bar */}
         <div className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 flex-wrap">
@@ -1310,7 +1305,6 @@ export default function ClockCameraHelper({
           </div>
         </div>
 
-        {/* Network / Seed guards & explicit confirmation */}
         {mode !== 'qr' && !isOnline && (
           <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-200">
             <WifiOff className="w-4 h-4 shrink-0 text-amber-400" />

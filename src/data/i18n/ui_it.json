@@ -42,8 +42,8 @@
     "berries": "Mucchi di bacche",
     "festivalDescription": "Trova la struttura proposta al passaggio di rango.",
     "battleTreeDescription": "Trova il prossimo avversario per versione e serie di vittorie.",
-    "rotoLotoDescription": "Associa il resto della divisione per 11 a un potere Rotom in USUM.",
-    "berriesDescription": "Associa il resto della divisione per 6 a una bacca della località selezionata.",
+    "rotoLotoDescription": "Trova quale potere Rotom otterrai con il Roto Loto in USUM.",
+    "berriesDescription": "Scopri quale bacca otterrai nella località selezionata.",
     "game": "Versione",
     "rank": "Rango",
     "streak": "Serie di vittorie",
@@ -87,14 +87,13 @@
     "chooseGen": "Seleziona Generazione",
     "gen7Title": "Generazione 7",
     "gen7Games": "Sun · Moon · Ultra Sun · Ultra Moon",
-    "gen7Desc": "Inserisci le posizioni delle lancette dello Scanner QR del gioco per trovare il tuo frame. Sono disponibili Stationary, Wild/SOS, Pesca, Egg, Event e ID RNG.",
+    "gen7Desc": "SFMT, lancette Save/ID, Scanner QR, Stationary, Wild/SOS, Pesca, Egg, Event, ID e Misc RNG.",
     "gen6Title": "Generazione 6",
     "gen6Games": "X · Y · Omega Ruby · Alpha Sapphire",
     "gen6Desc": "MT19937, TinyMT Timeline, Stationary, Orde, DexNav, Safari Amici, Egg, Event (.wc6) e ID RNG.",
-    "active": "Attiva",
     "openGen": "Apri",
     "backToMenu": "Cambia Generazione",
-    "credits": "Porting PWA open-source basato su 3DSRNGTool (wwwwwwzx · MIT)."
+    "credits": "Basato su 3DSRNGTool di wwwwwwzx (MIT)."
   },
   "gen6": {
     "elapsedTime": "Tempo dall’inizio",
@@ -201,10 +200,10 @@
     "findSeed": "Trova Seed (API)",
     "findQrFrame": "Trova Frame Corrente (Offline)",
     "applySeed": "Applica Seed e Frame",
-    "apiOfflineWarn": "La ricerca del Seed dalle lancette di Salvataggio/ID usa rng-api.odanado.com (richiede rete). Seed manuale e Scanner QR funzionano al 100% offline.",
+    "apiOfflineWarn": "La ricerca Seed dalle lancette Salvataggio/ID usa rng-api.odanado.com (richiede rete). Seed manuale e Scanner QR funzionano offline.",
     "needMoreClocks": "Inserisci almeno {n} lancette.",
     "qrNeedMore": "Inserisci almeno 2 lancette per la ricerca QR.",
-    "qrResult": "Ultima lancetta a {last}F — dopo aver chiuso il QR sei a {next}F.",
+    "qrResult": "Ultima lancetta a {last}F. Dopo aver chiuso il QR sei a {next}F.",
     "timeCalcTitle": "Time Calculator",
     "timeCalcResult": "Tempo da attendere: {time}",
     "jumpTimeCalc": "Vai a Time Calc"
@@ -261,7 +260,7 @@
     "legendHidden": "Frame nascosto (Around Target): corrisponde all'EC del target su un ramo blink vicino.",
     "legendSync": "Sync ✓ = Sincronismo riuscito · ★ = Star Shiny · ◇ = Square Shiny.",
     "legendFlowTitle": "Flusso classico USUM",
-    "legendFlow": "Cerca in Frame Range. Se ci sono NPC, usa Safe F Only. Tocca un risultato, poi Timeline da #… per vedere il tempo di attesa. Se manchi il bersaglio, usa Around Target (±100F)."
+    "legendFlow": "Cerca in Frame Range. Se ci sono NPC, usa Safe F Only. Tocca un risultato, poi Timeline da #… per vedere il tempo di attesa. Se manchi il bersaglio, usa Intorno al bersaglio (±100F)."
   },
   "filters": {
     "title": "Filtri Frame",
@@ -370,7 +369,7 @@
     "accept": "ACCETTA",
     "reject": "RIFIUTA",
     "magikarpTitle": "Trova Egg Seed (127 Magikarp)",
-    "magikarpHint": "Inserisci 127 bit ('0' o '1') schiudendo Magikarp per ricavare l'esatto stato TinyMT al 100% offline.",
+    "magikarpHint": "Inserisci 127 bit ('0' o '1') schiudendo Magikarp per ricavare lo stato TinyMT offline.",
     "magikarpApply": "Salva Egg Seed nel Profilo",
     "progressDone": "Avanzamento Passi",
     "fastMode": "Fast Mode",

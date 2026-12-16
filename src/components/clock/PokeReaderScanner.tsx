@@ -149,8 +149,8 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
     loading: it ? 'Preparazione OCR…' : 'Preparing OCR…',
     reading: `${it ? 'Lettura in corso…' : 'Reading…'} ${progress}%`,
     empty: it
-      ? 'Nessun campo rilevato — avvicinati allo schermo o riprova su uno sfondo più scuro'
-      : 'No fields detected — move closer or try a darker background.',
+      ? 'Nessun campo rilevato. Avvicinati allo schermo o riprova su uno sfondo più scuro.'
+      : 'No fields detected. Move closer or try a darker background.',
     unavailable: it
       ? 'OCR indisponibile. Per il primo download riapri lo scanner online.'
       : 'OCR unavailable. Reopen online for the first download.',
@@ -169,7 +169,6 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
       closeLabel={it ? 'Chiudi' : 'Close'}
       onClose={close}
     >
-      {/* 50/50 Camera / Open photo acquisition bar */}
       <div className="flex gap-2">
         {[true, false].map((camera) => (
           <label
@@ -211,7 +210,6 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
           : 'Frame the screen straight-on (avoid strong glare).'}
       </p>
 
-      {/* Honest OCR status / progress indicator */}
       {(messages[status] || status === 'loading' || status === 'reading') && (
         <div
           role="status"
@@ -262,7 +260,6 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
         </p>
       )}
 
-      {/* Detected fields */}
       {Object.entries(labels).map(([k, label]) => {
         const key = k as keyof OverlayFields;
         if (fields[key] === undefined && !(key.startsWith('egg') && hasEggFields)) {
@@ -300,7 +297,7 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
                   </span>
                 ) : (
                   <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/40">
-                    {it ? 'Non verificato — controlla il ritaglio' : 'Unverified — check crop'}
+                    {it ? 'Non verificato (controlla il ritaglio)' : 'Unverified (check crop)'}
                   </span>
                 ))}
 
@@ -385,7 +382,6 @@ export default function PokeReaderScanner({ close }: { close: () => void }) {
         );
       })}
 
-      {/* Explicit Apply Actions */}
       {(fields.seed !== undefined || fields.frame !== undefined || hasEggFields) && (
         <div className="space-y-2">
           {hasSeedAndFrame && (

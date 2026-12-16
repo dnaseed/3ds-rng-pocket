@@ -17,7 +17,7 @@ type SeedMode = 'save' | 'id' | 'qr';
 const OverlayScanner = lazy(() => import('../components/clock/PokeReaderScanner'));
 const ClockCameraHelper = lazy(() => import('../components/clock/ClockCameraHelper'));
 export function SeedPage() {
-  const [scan,setScan]=useState(false);
+  const [scan, setScan] = useState(false);
   const [clockCam, setClockCam] = useState(false);
   const {
     i18n,
@@ -200,7 +200,6 @@ export function SeedPage() {
 
   const seedInputsNode = (
     <div className="seed-inputs space-y-3">
-      {/* Manual Seed Hex Card (always first and accessible offline) */}
       <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <label
@@ -248,7 +247,6 @@ export function SeedPage() {
         )}
       </div>
 
-      {/* Mode Segmented Control */}
       <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
         {(
           [
@@ -276,7 +274,6 @@ export function SeedPage() {
         ))}
       </div>
 
-      {/* Offline warning for API modes */}
       {!isOnline && mode !== 'qr' && (
         <div className="flex items-start gap-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
           <WifiOff className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
@@ -284,7 +281,6 @@ export function SeedPage() {
         </div>
       )}
 
-      {/* Clock Reading Controls */}
       <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           {mode === 'save' ? (
@@ -353,7 +349,6 @@ export function SeedPage() {
         </button>
       </div>
 
-      {/* Entered Sequence */}
       <ClockSequenceBar
         sequence={sequence}
         requiredCount={requiredCount}
@@ -365,14 +360,12 @@ export function SeedPage() {
 
   const seedClocksNode = (
     <div className="seed-clocks">
-      {/* Clock Hand Touch Grid */}
       <ClockPickerGrid clockStyle={clockStyle} onPick={handlePickClock} />
     </div>
   );
 
   const seedMatchesNode = (
     <div className="seed-matches">
-      {/* Results Card */}
       {mode !== 'qr' ? (
         <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2 lg:flex lg:flex-col lg:min-h-0">
           {sequence.length < requiredCount ? (

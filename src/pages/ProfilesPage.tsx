@@ -102,7 +102,6 @@ export function ProfilesPage() {
   return (
     <div className="tool-workspace profiles-workspace pb-4">
       <div className="profile-header">
-        {/* Profile List Header */}
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-bold text-zinc-100">{i18n.t('profiles.title')}</h2>
           <button
@@ -116,7 +115,6 @@ export function ProfilesPage() {
         </div>
       </div>
 
-      {/* Edit Modal / Card */}
       {editing && (
         <div className="profile-editor rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 space-y-3">
           <div className="space-y-1">
@@ -278,7 +276,6 @@ export function ProfilesPage() {
       )}
 
       <div className="profile-list space-y-4">
-        {/* Existing Profiles */}
         <div className="space-y-2">
           {profileStore.profiles.map((p) => {
             const isActive = p.id === activeProfile.id;
@@ -347,7 +344,6 @@ export function ProfilesPage() {
           })}
         </div>
 
-        {/* Export / Import JSON */}
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -380,7 +376,6 @@ export function ProfilesPage() {
         {importSuccess && <p className="text-xs text-emerald-400">{i18n.t('profiles.imported')}</p>}
       </div>
 
-      {/* App Settings */}
       <div className="profile-settings rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-3">
         <h3 className="text-sm font-bold text-zinc-200">{i18n.t('profiles.settings')}</h3>
 

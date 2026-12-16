@@ -35,7 +35,7 @@ export default defineConfig({
         name: '3DS RNG Pocket',
         short_name: '3DS RNG',
         description:
-          'Mobile RNG tools for Pokémon X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon. Frame searches work offline after the first load. Save/ID clock seed lookup requires internet.',
+          'RNG tools for Pokémon X/Y, OR/AS, S/M and US/UM. Find frames offline or use the online Gen 7 clock seed lookup.',
         theme_color: '#09090b',
         background_color: '#09090b',
         display: 'standalone',

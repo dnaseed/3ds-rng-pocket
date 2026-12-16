@@ -141,7 +141,6 @@ export function FilterBottomSheet({
         className="w-full max-w-xl max-h-[88dvh] bg-zinc-950 border-t border-zinc-800 rounded-t-3xl lg:rounded-3xl lg:border lg:max-h-full flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 shrink-0">
           <h3 className="text-base font-bold text-zinc-100">{i18n.t('filters.title')}</h3>
           <div className="flex items-center gap-2">
@@ -164,9 +163,7 @@ export function FilterBottomSheet({
           </div>
         </div>
 
-        {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-          {/* Disable Filters */}
           <label className="flex items-center justify-between min-h-11 px-3 rounded-xl bg-zinc-900 border border-zinc-800">
             <span className="text-xs font-medium text-zinc-200">{i18n.t('filters.disable')}</span>
             <input
@@ -177,7 +174,6 @@ export function FilterBottomSheet({
             />
           </label>
 
-          {/* Shiny Segmented */}
           <div className="space-y-1.5">
             <span className="block text-xs font-medium text-zinc-400">Shiny</span>
             <div className={`grid ${allowSquareShiny ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800`}>
@@ -209,7 +205,6 @@ export function FilterBottomSheet({
             </div>
           </div>
 
-          {/* Safe / Blink Only */}
           {showSafeBlink && (
             <label className="flex items-center justify-between min-h-11 px-3 rounded-xl bg-zinc-900 border border-zinc-800">
               <span className="text-xs font-medium text-zinc-200">
@@ -230,7 +225,6 @@ export function FilterBottomSheet({
             </label>
           )}
 
-          {/* Quick IV Presets */}
           <div className="space-y-1.5">
             <IvCalculator encounter={encounter} statNames={statNames} personalData={personalData}
               onApply={ranges => onChange({ ...filter, ...ranges, byStats: false, skip: false })} />
@@ -303,7 +297,6 @@ export function FilterBottomSheet({
                   </button>
                 </div>
 
-                {/* 2x3 IV Min/Max Grid */}
                 <div className="grid grid-cols-3 gap-2 pt-1">
                   {statNames.map((lbl, idx) => (
                     <div
@@ -374,7 +367,6 @@ export function FilterBottomSheet({
             )}
           </div>
 
-          {/* Ability & Gender */}
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
               <span className="block text-xs font-medium text-zinc-400">
@@ -424,7 +416,6 @@ export function FilterBottomSheet({
             </div>
           </div>
 
-          {/* Wild-specific Filters */}
           {mode === 'wild' && (
             <div className="space-y-2">
               <span className="block text-xs font-medium text-zinc-400">
@@ -470,7 +461,6 @@ export function FilterBottomSheet({
             </div>
           )}
 
-          {/* Egg-specific Filters */}
           {(mode === 'egg' || mode === 'egg6') && (
             <div className={mode === 'egg' ? 'grid grid-cols-2 gap-2' : undefined}>
               {mode === 'egg' && <div className="space-y-1">
@@ -521,7 +511,6 @@ export function FilterBottomSheet({
             </div>
           )}
 
-          {/* Natures Multi-select */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-zinc-400">
@@ -559,7 +548,6 @@ export function FilterBottomSheet({
             </div>
           </div>
 
-          {/* Hidden Power Multi-select */}
           <div className="space-y-1.5 pb-2">
             <span className="block text-xs font-medium text-zinc-400">
               {i18n.t('filters.hiddenPower')}
@@ -583,7 +571,6 @@ export function FilterBottomSheet({
           </div>
         </div>
 
-        {/* Sticky Footer */}
         <div className="p-3 border-t border-zinc-800 bg-zinc-950 safe-pb shrink-0">
           <button
             type="button"

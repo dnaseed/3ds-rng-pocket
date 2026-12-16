@@ -139,7 +139,6 @@ export function FrameDetailModal({
           </button>
         </div>
 
-        {/* Summary: Nature, Ability, Gender, Hidden Power */}
         <div className="rounded-2xl bg-zinc-900 border border-zinc-800 px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs">
           <div>
             <span className="block text-[11px] text-zinc-400">{i18n.t('search.nature')}</span>
@@ -170,7 +169,6 @@ export function FrameDetailModal({
           </div>
         </div>
 
-        {/* IVs + Stats */}
         <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 space-y-2">
           <div className="grid grid-cols-6 gap-1 text-center font-mono text-xs tabular-nums">
             {['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'].map((s, idx) => (
@@ -195,7 +193,6 @@ export function FrameDetailModal({
           </div>
         </div>
 
-        {/* Hex & Technical Metadata */}
         <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 grid grid-cols-2 lg:grid-cols-4 gap-y-2 gap-x-3 font-mono text-xs tabular-nums">
           <div>
             <span className="text-zinc-400 block text-[11px]">PID</span>
@@ -254,7 +251,6 @@ export function FrameDetailModal({
           )}
         </div>
 
-        {/* Actions */}
         <div className="space-y-2 pt-1">
           {aroundTab && (
             <>
